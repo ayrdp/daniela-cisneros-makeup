@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniela Cisneros · Maquilladora en Barcelona</title>
-<meta name="description" content="Maquillaje de novia, maquillaje social y cursos de automaquillaje en Barcelona. Daniela se desplaza a tu casa o a tu evento.">
+<meta name="description" content="Cursos de automaquillaje, maquillaje de novia y maquillaje social en Barcelona. Daniela se desplaza a tu casa o a tu evento.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Daniela Cisneros · Maquilladora en Barcelona">
-<meta property="og:description" content="Maquillaje de novia, maquillaje social y cursos de automaquillaje en Barcelona.">
+<meta property="og:description" content="Cursos de automaquillaje, maquillaje de novia y maquillaje social en Barcelona.">
 <meta property="og:image" content="https://ayrdp.github.io/daniela-cisneros-makeup/og.jpg">
 <meta property="og:url" content="https://ayrdp.github.io/daniela-cisneros-makeup/">
 <meta property="og:type" content="website">
@@ -57,7 +57,7 @@ a{color:inherit;text-decoration:none}
 .portada h1>span+span i{animation-delay:.27s}
 .portada .quien,.portada .ir{opacity:0;animation:aparece 1s var(--curva) .7s forwards}
 .portada .quien{margin-top:clamp(24px,3vw,40px);max-width:31em}
-.portada .ir{margin-top:clamp(24px,3vw,40px)}
+.portada .ir{margin-top:clamp(24px,3vw,40px);display:flex;gap:clamp(20px,2.4vw,36px);justify-content:center;flex-wrap:wrap}
 @keyframes sube{to{transform:none}}
 @keyframes aparece{to{opacity:1}}
 
@@ -77,7 +77,11 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 .tarjeta h3{position:absolute;left:clamp(14px,1.4vw,22px);bottom:calc(clamp(14px,1.4vw,22px) + 40px);text-align:left;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,2.6vw,2.6rem);line-height:1;color:var(--crema)}
 .chapas{position:absolute;left:clamp(14px,1.4vw,22px);bottom:clamp(14px,1.4vw,22px);display:flex;flex-wrap:wrap;gap:6px}
 .chapas span{border:1px solid rgba(245,237,225,.85);color:var(--crema);border-radius:99px;padding:5px 11px 4px;font-size:.6875rem;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
-.tarjeta .foto:hover .fondo{transform:scale(1)}
+.tarjeta .foto:hover .fondo,.tarjeta.activa .fondo{transform:scale(1)}
+/* gesto 1: al pasar, las chapas se rellenan: esto es lo que incluye */
+.chapas span{position:relative}
+.chapas span::before{content:attr(data-t);position:absolute;inset:-1px;padding:6px 12px 5px;border-radius:99px;background:var(--crema);color:var(--vino);clip-path:inset(0 100% 0 0 round 99px);transition:clip-path .9s var(--curva)}
+.tarjeta .foto:hover .chapas span::before,.tarjeta.activa .chapas span::before{clip-path:inset(0 0 0 0 round 99px)}
 .tarjeta .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,18,0) 55%,rgba(40,8,18,.62) 100%);pointer-events:none}
 .tarjeta h3,.chapas{z-index:1}
 .tarjeta p{margin-top:18px;font-size:1.0625rem;max-width:34ch}
@@ -90,6 +94,11 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 .fotos-sueltas img{position:absolute;width:58%;aspect-ratio:3/4;object-fit:cover;border:clamp(6px,.6vw,10px) solid var(--crema);box-shadow:0 18px 40px rgba(20,4,10,.35)}
 .fotos-sueltas img:first-child{left:0;top:4%;transform:rotate(-4deg)}
 .fotos-sueltas img:last-child{right:0;top:14%;transform:rotate(3deg)}
+/* gesto 3: con la frase completa, las fotos se enderezan; al pasar, la que señalas */
+.fotos-sueltas img{transition:transform 1.1s var(--curva)}
+.frase.lista .fotos-sueltas img:first-child{transform:rotate(-.6deg) translateX(4%)}
+.frase.lista .fotos-sueltas img:last-child{transform:rotate(.5deg) translateX(-4%)}
+@media (hover:hover){.fotos-sueltas img:hover{transform:rotate(0) scale(1.03)!important;z-index:2}}
 .frase form{margin-top:24px;font-family:var(--serif);font-size:clamp(2rem,4.8vw,4.6rem);line-height:1.28;max-width:20ch}
 .frase select,.frase input{font:inherit;color:var(--crema);background:transparent;border:0;border-bottom:1px solid rgba(245,237,225,.5);border-radius:0;padding:0 .1em;appearance:none;-webkit-appearance:none;outline:none}
 .frase select{cursor:pointer}
@@ -97,6 +106,10 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 .frase select:focus,.frase input:focus{border-bottom-color:var(--crema)}
 .campo{position:relative;display:inline-block;border-bottom:1px solid rgba(245,237,225,.5);cursor:pointer}
 .campo .vacio{color:rgba(245,237,225,.78)}
+/* gesto 2: cada hueco que rellenas se subraya entero */
+.trazo{position:relative;display:inline-block}
+.trazo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--crema);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--curva);pointer-events:none}
+.trazo.lleno::after{transform:none}
 .campo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
 .frase input[type=text]{width:4.4em}
 .frase input::placeholder{color:rgba(245,237,225,.78)}
@@ -158,7 +171,7 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
   .barra a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;font-size:.8125rem;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
   .barra a+a{background:var(--vino);color:var(--crema)}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;scroll-behavior:auto!important;animation:none!important}.portada h1 i{transform:none}.portada .quien,.portada .ir{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;scroll-behavior:auto!important;animation:none!important}.portada h1 i{transform:none}.portada .quien,.portada .ir{opacity:1}}
 </style>
 </head>
 <body>
@@ -166,9 +179,9 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 <header class="cab" id="cab">
   <a class="marca" href="#" aria-label="Daniela Cisneros, inicio"><b>Daniela Cisneros</b>Maquilladora en Barcelona</a>
   <nav class="nav may" aria-label="Principal">
-    <a href="#novias"><span class="sub">Novias</span><sup>(01)</sup></a>
-    <a href="#social"><span class="sub">Social</span><sup>(02)</sup></a>
-    <a href="#cursos"><span class="sub">Cursos</span><sup>(03)</sup></a>
+    <a href="cursos.html"><span class="sub">Cursos</span><sup>(01)</sup></a>
+    <a href="novias.html"><span class="sub">Novias</span><sup>(02)</sup></a>
+    <a href="social.html"><span class="sub">Social</span><sup>(03)</sup></a>
     <a class="sub" href="https://wa.me/34681961075">WhatsApp 681 96 10 75</a>
   </nav>
   <button class="menu-btn may" id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
@@ -176,18 +189,18 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 
 <div class="menu" id="menu" aria-hidden="true">
   <button id="cerrar">Cerrar</button>
-  <a href="#novias">Novias</a>
-  <a href="#social">Maquillaje social</a>
-  <a href="#cursos">Cursos</a>
-  <a href="#fecha">Reservar fecha</a>
+  <a href="cursos.html">Cursos</a>
+  <a href="novias.html">Novias</a>
+  <a href="social.html">Maquillaje social</a>
+  <a href="#fecha" data-tipo="novia">Reservar fecha</a>
   <a class="may sub" href="https://wa.me/34681961075" style="align-self:flex-start">WhatsApp 681 96 10 75</a>
 </div>
 
 <main>
 <section class="portada capa">
   <h1><span><i>Daniela</i></span> <span><i>Cisneros</i></span></h1>
-  <p class="quien may">Realzo tu belleza sin dejar de ser tú. Maquilladora de novias, eventos y cursos en Barcelona; voy a tu casa o a tu evento.</p>
-  <a class="ir may sub" href="#fecha">Consultar mi fecha</a>
+  <p class="quien may">Realzo tu belleza sin dejar de ser tú. Cursos de automaquillaje, novias y eventos en Barcelona; voy a tu casa o a tu evento.</p>
+  <p class="ir may"><a class="sub" href="#fecha" data-tipo="curso">Quiero un curso</a><a class="sub" href="#fecha" data-tipo="novia">Consultar mi fecha</a></p>
 </section>
 
 <section class="muro" aria-label="Trabajos de Daniela">
@@ -211,32 +224,32 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 <section class="trabajos capa" aria-labelledby="t-hago">
   <h2 id="t-hago">Lo que hago<sup class="n">(3)</sup></h2>
   <div class="tarjetas">
-    <article class="tarjeta" id="novias">
-      <a class="foto" href="#fecha" data-tipo="novia" aria-label="Novias: consultar fecha">
-        <img class="fondo" src="hd-novia.webp" width="1080" height="1440" style="object-position:50% 0%" alt="" loading="lazy">
-        <h3>Novias</h3>
-        <span class="chapas"><span>Prueba previa</span><span>A domicilio</span></span>
-      </a>
-      <p>Tu maquillaje de boda, pensado contigo antes y hecho para durar de la ceremonia al último baile.<small>En tu casa, en el hotel o en la finca.</small></p>
-      <a class="may sub" href="#fecha" data-tipo="novia">Consultar fecha</a>
-    </article>
-    <article class="tarjeta" id="social">
-      <a class="foto" href="#fecha" data-tipo="evento" aria-label="Maquillaje social: pedir maquillaje">
-        <img class="fondo" src="hd-social.webp" width="1215" height="1620" style="object-position:50% 0%" alt="" loading="lazy">
-        <h3>Social</h3>
-        <span class="chapas"><span>Eventos</span><span>Sesiones de fotos</span></span>
-      </a>
-      <p>Para una invitación, una sesión de fotos, unos quince o una cena que importa.<small>También madrinas, invitadas y grupos.</small></p>
-      <a class="may sub" href="#fecha" data-tipo="evento">Pedir maquillaje</a>
-    </article>
     <article class="tarjeta" id="cursos">
-      <a class="foto" href="#fecha" data-tipo="curso" aria-label="Cursos: quiero un curso">
+      <a class="foto" href="cursos.html" aria-label="Cursos: cómo son">
         <img class="fondo" src="hd-maquillando.webp" width="1080" height="1440" style="object-position:50% 30%" alt="" loading="lazy">
         <h3>Cursos</h3>
-        <span class="chapas"><span>Básico</span><span>Intermedio</span><span>Avanzado</span></span>
+        <span class="chapas"><span data-t="Básico">Básico</span><span data-t="Intermedio">Intermedio</span><span data-t="Avanzado">Avanzado</span></span>
       </a>
       <p>Automaquillaje básico, intermedio y avanzado, con productos que puedes comprar.<small>Y una masterclass grabada y gratuita para empezar.</small></p>
-      <a class="may sub" href="#fecha" data-tipo="curso">Quiero un curso</a>
+      <a class="may sub" href="cursos.html">Ver los cursos</a>
+    </article>
+    <article class="tarjeta" id="novias">
+      <a class="foto" href="novias.html" aria-label="Novias: cómo trabajo">
+        <img class="fondo" src="hd-novia.webp" width="1080" height="1440" style="object-position:50% 0%" alt="" loading="lazy">
+        <h3>Novias</h3>
+        <span class="chapas"><span data-t="Personalizado">Personalizado</span><span data-t="A domicilio">A domicilio</span></span>
+      </a>
+      <p>Tu maquillaje de boda, pensado contigo antes y hecho para durar de la ceremonia al último baile.<small>En tu casa, en el hotel o en la finca.</small></p>
+      <a class="may sub" href="novias.html">Ver novias</a>
+    </article>
+    <article class="tarjeta" id="social">
+      <a class="foto" href="social.html" aria-label="Maquillaje social: cómo trabajo">
+        <img class="fondo" src="hd-social.webp" width="1215" height="1620" style="object-position:50% 0%" alt="" loading="lazy">
+        <h3>Social</h3>
+        <span class="chapas"><span data-t="Eventos">Eventos</span><span data-t="Sesiones de fotos">Sesiones de fotos</span></span>
+      </a>
+      <p>Para una invitación, una sesión de fotos, unos quince o una cena que importa.<small>También madrinas, invitadas y grupos.</small></p>
+      <a class="may sub" href="social.html">Ver maquillaje social</a>
     </article>
   </div>
 </section>
@@ -247,12 +260,12 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
   <form id="form" novalidate>
     Hola Dani, quiero
     <select id="tipo" aria-label="Qué necesitas">
+      <option value="curso">hacer un curso</option>
       <option value="novia">mi maquillaje de novia</option>
       <option value="evento">maquillaje para un evento</option>
-      <option value="curso">hacer un curso</option>
     </select>
-    <span id="parte-fecha">el <span class="campo" id="campo-dia"><span id="dia-txt" class="vacio">qué día</span><input type="date" id="dia" aria-label="Fecha"></span></span>
-    en <input type="text" id="lugar" placeholder="dónde" aria-label="Dónde" size="7">.
+    <span id="parte-fecha">el <span class="campo trazo" id="campo-dia"><span id="dia-txt" class="vacio">qué día</span><input type="date" id="dia" aria-label="Fecha"></span></span>
+    en <span class="trazo" id="trazo-lugar"><input type="text" id="lugar" placeholder="dónde" aria-label="Dónde" size="7"></span>.
   </form>
   <div class="pie">
     <a class="boton" id="enviar" href="https://wa.me/34681961075">Enviárselo por WhatsApp</a>
@@ -267,7 +280,7 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 
 <div class="cinta" aria-hidden="true">
   <div class="franja a"><span>Voy a tu casa o a tu evento · Barcelona y alrededores ·</span><span>Voy a tu casa o a tu evento · Barcelona y alrededores ·</span></div>
-  <div class="franja b"><span>Novias · Maquillaje social · Cursos de automaquillaje ·</span><span>Novias · Maquillaje social · Cursos de automaquillaje ·</span></div>
+  <div class="franja b"><span>Cursos de automaquillaje · Novias · Maquillaje social ·</span><span>Cursos de automaquillaje · Novias · Maquillaje social ·</span></div>
 </div>
 
 <section class="ella capa" aria-labelledby="t-ella">
@@ -295,7 +308,7 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
 
 <nav class="barra" aria-label="Contacto rápido">
   <a href="https://wa.me/34681961075">WhatsApp</a>
-  <a href="#fecha">Reservar fecha</a>
+  <a href="#fecha" data-tipo="novia">Reservar fecha</a>
 </nav>
 
 <script>
@@ -323,12 +336,16 @@ sup.n{font-family:var(--sans);font-size:.75rem;font-weight:450;letter-spacing:.0
   function ancho(){med.textContent=tipo.options[tipo.selectedIndex].text;tipo.style.width=(med.offsetWidth+parseFloat(getComputedStyle(tipo).fontSize)*.4)+'px'}
   var dt=document.getElementById('dia-txt');
   document.getElementById('campo-dia').addEventListener('click',function(){try{dia.showPicker()}catch(e){}});
-  function act(){pf.hidden=tipo.value==='curso';ancho();dt.textContent=dia.value?fecha(dia.value):'qué día';dt.className=dia.value?'':'vacio';enviar.href='https://wa.me/34681961075?text='+encodeURIComponent(texto())}
+  function act(){pf.hidden=tipo.value==='curso';ancho();dt.textContent=dia.value?fecha(dia.value):'qué día';dt.className=dia.value?'':'vacio';document.getElementById('campo-dia').classList.toggle('lleno',!!dia.value);document.getElementById('trazo-lugar').classList.toggle('lleno',!!lugar.value.trim());document.getElementById('fecha').classList.toggle('lista',!!lugar.value.trim()&&(tipo.value==='curso'||!!dia.value));enviar.href='https://wa.me/34681961075?text='+encodeURIComponent(texto())}
   [tipo,dia,lugar].forEach(function(e){e.addEventListener('input',act);e.addEventListener('change',act)});
   document.querySelectorAll('[data-tipo]').forEach(function(a){a.addEventListener('click',function(){tipo.value=a.dataset.tipo;act()})});
   act();
   if(document.fonts)document.fonts.ready.then(act);
   addEventListener('resize',ancho);
+  if(matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('activa',e.isIntersecting)})},{rootMargin:'-40% 0px -40% 0px'});
+    document.querySelectorAll('.tarjeta').forEach(function(t){io.observe(t)});
+  }
 })();
 </script>
 </body>
